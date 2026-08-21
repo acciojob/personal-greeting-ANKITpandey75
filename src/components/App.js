@@ -1,13 +1,23 @@
-
-import React from "react";
+import React, { useState } from "react";
 import './../styles/App.css';
 
-const App = () => {
+function PersonalizedGreeting() {
+  const [name, setName] = useState("");
+
   return (
     <div>
-        {/* Do not remove the main div */}
+      <label htmlFor="name">Enter your name:</label>
+      <br />
+      <input
+        id="name"
+        type="text"
+        value={name}
+        onChange={(event) => setName(event.target.value)}
+      />
+
+      {name.trim() && <h2>Hello, {name}!</h2>}
     </div>
-  )
+  );
 }
 
-export default App
+export default PersonalizedGreeting;
